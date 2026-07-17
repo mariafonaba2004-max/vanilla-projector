@@ -1,59 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+  <style>
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
 
-html,body{
-margin:0;
-background:black;
-overflow:hidden;
-}
+    img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 1s;
+    }
 
-img{
-position:absolute;
-width:100%;
-height:100%;
-object-fit:contain;
-opacity:0;
-transition:opacity 1s;
-}
-
-.activa{
-opacity:1;
-}
-
-</style>
-
+    img.activa {
+      opacity: 1;
+    }
+  </style>
 </head>
 
 <body>
 
-<img src="3ef9b11d-ff4b-41fb-bd3f-773f56ce5afd.png" class="activa">
-<img src="bd8ef0b6-4c40-464b-8c9f-9a306e918194.png">
-<img src="99376c49-200a-4387-a727-0c2decbf1283.png">>
-
-<script>
-
-let i=0;
-
-const fotos=document.querySelectorAll("img");
-
-setInterval(()=>{
-
-fotos[i].classList.remove("activa");
-
-i++;
-
-if(i>=fotos.length)i=0;
-
-fotos[i].classList.add("activa");
-
-},8000);
-
-</script>
-
-</body>
-
-</html>
+  <img
+    src="./1a21ce03-7e9b-4081-a49e-216a8452c4bd.png"
+    class="activa"
+    alt="Carta de bebidas"
