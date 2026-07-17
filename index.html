@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+html,body{
+margin:0;
+background:black;
+overflow:hidden;
+}
+
+img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:contain;
+opacity:0;
+transition:opacity 1s;
+}
+
+.activa{
+opacity:1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img src="bebidas.png" class="activa">
+<img src="peluches.png">
+<img src="merch.png">
+
+<script>
+
+let i=0;
+
+const fotos=document.querySelectorAll("img");
+
+setInterval(()=>{
+
+fotos[i].classList.remove("activa");
+
+i++;
+
+if(i>=fotos.length)i=0;
+
+fotos[i].classList.add("activa");
+
+},8000);
+
+</script>
+
+</body>
+
+</html>
