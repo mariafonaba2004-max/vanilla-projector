@@ -1,60 +1,96 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    html,
-    body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      background: black;
-      overflow: hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      opacity: 0;
-      transition: opacity 1s ease;
-    }
+<title>Vanilla Unicorn Display</title>
 
-    img.activa {
-      opacity: 1;
-    }
-  </style>
+<style>
+
+html,
+body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+#contenedor{
+    position:relative;
+    width:1600px;
+    height:900px;
+}
+
+#contenedor img{
+
+    position:absolute;
+    inset:0;
+
+    width:1600px;
+    height:900px;
+
+    object-fit:contain;
+
+    opacity:0;
+
+    transition:opacity 1s ease-in-out;
+
+}
+
+#contenedor img.activa{
+    opacity:1;
+}
+
+</style>
+
 </head>
 
 <body>
 
-  <img
-    src="3ef9b11d-ff4b-41fb-bd3f-773f56ce5afd.png"
-    class="activa"
-  >
+<div id="contenedor">
 
-  <img
-    src="bd8ef0b6-4c40-464b-8c9f-9a306e918194.png"
-  >
+    <img src="3ef9b11d-ff4b-41fb-bd3f-773f56ce5afd.png" class="activa">
 
-  <img
-    src="99376c49-200a-4387-a727-0c2decbf1283.png"
-  >
+    <img src="bd8ef0b6-4c40-464b-8c9f-9a306e918194.png">
 
-  <script>
-    const fotos = document.querySelectorAll("img");
-    let i = 0;
+    <img src="99376c49-200a-4387-a727-0c2decbf1283.png">
 
-    setInterval(() => {
-      fotos[i].classList.remove("activa");
-      i = (i + 1) % fotos.length;
-      fotos[i].classList.add("activa");
-    }, 8000);
-  </script>
+</div>
+
+<script>
+
+const imagenes=document.querySelectorAll("#contenedor img");
+
+let actual=0;
+
+const tiempo=8000;
+
+setInterval(()=>{
+
+    imagenes[actual].classList.remove("activa");
+
+    actual++;
+
+    if(actual>=imagenes.length){
+
+        actual=0;
+
+    }
+
+    imagenes[actual].classList.add("activa");
+
+},tiempo);
+
+</script>
 
 </body>
+
 </html>
